@@ -1,0 +1,215 @@
+.debug {
+  width: min(1280px, 100%);
+  height: 85vh;
+  max-height: 85vh;
+  margin: auto 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  overflow: hidden;
+  color: var(--ink, #f2f7f3);
+  font-family: var(--font, "DM Sans", system-ui, sans-serif);
+}
+
+.debug-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--line, rgba(242, 247, 243, 0.12));
+}
+
+.debug-top h1 {
+  margin: 0;
+  font-family: var(--display, "Instrument Serif", Georgia, serif);
+  font-weight: 400;
+  font-size: 1.85rem;
+}
+
+.debug-sub {
+  margin: 0.25rem 0 0;
+  color: var(--muted, #a8bdb0);
+  font-size: 0.9rem;
+}
+
+.debug-sub a {
+  color: var(--accent, #e0b45e);
+}
+
+.debug-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.debug-chips {
+  color: var(--muted, #a8bdb0);
+  font-size: 0.82rem;
+  margin-right: 0.25rem;
+}
+
+.debug-error {
+  margin: 0.75rem 1.25rem 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(220, 100, 100, 0.45);
+  background: rgba(220, 80, 80, 0.12);
+  color: #f0c4c4;
+}
+
+.debug-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.debug-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem 0.65rem;
+  border-right: 1px solid var(--line, rgba(242, 247, 243, 0.12));
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.debug-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  text-align: left;
+  background: transparent;
+  color: var(--muted, #a8bdb0);
+  border: 1px solid transparent;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.debug-tab-name {
+  text-transform: lowercase;
+}
+
+.debug-tab.active {
+  color: var(--ink, #f2f7f3);
+  border-color: rgba(224, 180, 94, 0.45);
+  background: rgba(224, 180, 94, 0.12);
+}
+
+.debug-eng {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  line-height: 1.2;
+}
+
+.eng-lance {
+  color: #8fd4ff;
+  background: rgba(80, 160, 220, 0.15);
+  border-color: rgba(80, 160, 220, 0.35);
+}
+
+.eng-md {
+  color: #b8e0c4;
+  background: rgba(90, 160, 120, 0.15);
+  border-color: rgba(90, 160, 120, 0.35);
+}
+
+.eng-file {
+  color: #e0c48a;
+  background: rgba(224, 180, 94, 0.12);
+  border-color: rgba(224, 180, 94, 0.35);
+}
+
+.eng-ram {
+  color: #d0b8f0;
+  background: rgba(160, 120, 220, 0.14);
+  border-color: rgba(160, 120, 220, 0.35);
+}
+
+.eng-mixed {
+  color: #f0c4a8;
+  background: rgba(220, 140, 90, 0.14);
+  border-color: rgba(220, 140, 90, 0.35);
+}
+
+.eng-other {
+  color: var(--muted, #a8bdb0);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--line, rgba(242, 247, 243, 0.12));
+}
+
+.debug-main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.debug-storebar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--line, rgba(242, 247, 243, 0.12));
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.debug-store-label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.debug-store-desc {
+  margin-top: 0.15rem;
+  color: var(--muted, #a8bdb0);
+  font-size: 0.8rem;
+}
+
+.debug-store-path {
+  margin-top: 0.2rem;
+  color: #9eb8a8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  word-break: break-all;
+}
+
+.debug-panel {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #d7e6db;
+  background: rgba(0, 0, 0, 0.22);
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .debug {
+    height: 100vh;
+    max-height: 100vh;
+  }
+  .debug-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .debug-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: none;
+    border-bottom: 1px solid var(--line, rgba(242, 247, 243, 0.12));
+  }
+}

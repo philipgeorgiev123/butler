@@ -1,0 +1,45 @@
+# Example Butler config — copy to ~/.butler/config.toml or set BUTLER_HOME
+
+host = "127.0.0.1"
+port = 8787
+session_id = "default"
+
+[llm]
+# provider: lemonade | ollama | openai | xai | custom
+provider = "lemonade"
+base_url = "http://127.0.0.1:13305/api/v1"
+api_key = "lemonade"
+model = "Meta-Llama-3.1-8B-Instruct-NPU"
+timeout_s = 180
+max_tool_rounds = 8
+
+[proactive]
+enabled = true
+interval_seconds = 60
+desktop_notifications = true
+lead_minutes = 0
+# Empty timezone = system local
+timezone = ""
+quiet_hours_start = "22:00"
+quiet_hours_end = "07:00"
+brief_hour = 8
+brief_minute = 0
+overdue_repeat_hours = 4
+
+[memory]
+enabled = true
+user_id = "default"
+# Obsidian-compatible Markdown vault under data_dir/memory
+vault_dir = "memory"
+
+[research]
+# On-ask web_search tool only (no silent surfing)
+enabled = true
+max_results = 5
+
+[billing]
+enabled = true
+seed_balance_usd = 9.60
+# Live prepaid: XAI_MANAGEMENT_KEY + XAI_TEAM_ID in env (not the inference API key)
+# management_key = ""
+# team_id = ""

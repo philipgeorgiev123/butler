@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Butler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Butler</h1>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-reset" class="ghost" title="Clear conversation only">Clear chat</button>
+      </div>
+    </header>
+
+    <div id="nudge-banner" class="nudge-banner hidden" role="status">
+      <div id="nudge-text"></div>
+      <button type="button" id="btn-dismiss-nudges" class="ghost">Dismiss</button>
+    </div>
+
+    <div class="workspace">
+      <main class="chat-pane">
+        <div id="thread" class="thread" aria-live="polite"></div>
+        <form id="composer" class="composer">
+          <textarea id="prompt" rows="1" placeholder="Ask Butler to track a task, remind you, or catch up…" autocomplete="off"></textarea>
+          <button type="submit" id="btn-send">Send</button>
+        </form>
+      </main>
+
+      <aside class="task-pane" aria-label="Global tasks">
+        <div class="task-pane-head">
+          <h2>Tasks</h2>
+          <div class="filters">
+            <button type="button" class="filter active" data-filter="open">Open</button>
+            <button type="button" class="filter" data-filter="done">Done</button>
+            <button type="button" class="filter" data-filter="all">All</button>
+          </div>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+      </aside>
+    </div>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
